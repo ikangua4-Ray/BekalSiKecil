@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>De Karnis — Bekal Si Kecil</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400&family=Baloo+2:wght@400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #FF6B35;
+    --orange-light: #FF8C5A;
+    --yellow: #FFD166;
+    --green: #06D6A0;
+    --green-dark: #05B386;
+    --bg: #FFF8F0;
+    --white: #FFFFFF;
+    --text: #2D1B0E;
+    --text-soft: #7A5C44;
+    --red-soft: #FF6B6B;
+    --card-bg: #FFFFFF;
+    --shadow: rgba(255, 107, 53, 0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Quicksand', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .blob-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.18;
+  }
+  .blob-1 { width: 500px; height: 500px; background: var(--orange); top: -100px; left: -100px; }
+  .blob-2 { width: 400px; height: 400px; background: var(--yellow); top: 200px; right: -100px; }
+  .blob-3 { width: 350px; height: 350px; background: var(--green); bottom: 100px; left: 30%; }
+
+  /* ── HEADER ── */
+  header {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 50px 20px 36px;
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--orange);
+    color: white;
+    font-family: 'Baloo 2', cursive;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 18px;
+    border-radius: 50px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 16px rgba(255,107,53,0.35);
+    animation: bounceIn 0.6s ease both;
+  }
+
+  @keyframes bounceIn {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.08); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .hero-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: clamp(48px, 10vw, 90px);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--text);
+    animation: slideDown 0.7s 0.1s ease both;
+    white-space: nowrap;
+  }
+
+  .hero-title .accent {
+    color: var(--orange);
+    display: inline;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-soft);
+    margin-top: 10px;
+    font-weight: 600;
+    animation: slideDown 0.7s 0.2s ease both;
+  }
+
+  .hero-tags {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    animation: slideDown 0.7s 0.3s ease both;
+  }
+
+  .tag {
+    background: white;
+    border: 2px solid rgba(255,107,53,0.2);
+    border-radius: 50px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── PRODUCT CARD ── */
+  main {
+    position: relative;
+    z-index: 10;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 20px 20px 140px;
+  }
+
+  .product-card {
+    background: white;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px var(--shadow);
+    margin-bottom: 30px;
+    animation: riseUp 0.7s 0.4s ease both;
+    border: 2px solid rgba(255,107,53,0.08);
+  }
+
+  @keyframes riseUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .product-banner {
+    background: linear-gradient(135deg, #FF6B35 0%, #FF9A5C 50%, #FFD166 100%);
+    padding: 36px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .product-banner::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50%;
+    top: -60px;
+    right: -40px;
+  }
+
+  .product-banner::after {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+    bottom: -30px;
+    left: 40px;
+  }
+
+  .product-info { position: relative; z-index: 1; }
+
+  .product-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 6px;
+  }
+
+  .product-name {
+    font-family: 'Baloo 2', cursive;
+    font-size: 30px;
+    font-weight: 800;
+    color: white;
+    line-height: 1.1;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .product-price-badge {
+    position: relative;
+    z-index: 1;
+    background: white;
+    border-radius: 20px;
+    padding: 14px 20px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+
+  .price-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 4px;
+  }
+
+  .price-amount {
+    font-family: 'Baloo 2', cursive;
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+
+  .product-body {
+    padding: 28px 28px 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── QUANTITY ── */
+  .qty-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+
+  .qty-label {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--text);
+  }
+
+  .qty-label span {
+    display: block;
+    font-size: 12px;
+    color: var(--text-soft);
+    font-weight: 500;
+    margin-top: 2px;
+  }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .qty-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: none;
+    font-size: 20px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s;
+    font-family: 'Quicksand', sans-serif;
+  }
+
+  .qty-btn.minus {
+    background: white;
+    color: var(--orange);
+    border: 2px solid var(--orange);
+  }
+
+  .qty-btn.plus {
+    background: var(--orange);
+    color: white;
+    box-shadow: 0 4px 14px rgba(255,107,53,0.4);
+  }
+
+  .qty-btn:hover { transform: scale(1.1); }
+
+  .qty-num {
+    font-family: 'Baloo 2', cursive;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    min-width: 36px;
+    text-align: center;
+  }
+
+  /* ── FORM ── */
+  .form-section { display: flex; flex-direction: column; gap: 16px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+  }
+
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    border: 2px solid rgba(255,107,53,0.15);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border-color 0.2s, background 0.2s;
+    width: 100%;
+    resize: none;
+    appearance: none;
+  }
+
+  .form-group select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23FF6B35' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    padding-right: 44px;
+    cursor: pointer;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus {
+    border-color: var(--orange);
+    background: white;
+  }
+
+  /* sekolah field (hidden by default) */
+  #sekolahGroup { display: none; }
+  #sekolahGroup.show { display: flex; animation: fadeIn 0.3s ease; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .note-box {
+    background: #FFF3E0;
+    border: 2px dashed rgba(255,107,53,0.3);
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: var(--text-soft);
+    font-weight: 600;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .note-box .icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── BILL PREVIEW ── */
+  .bill-preview {
+    background: var(--bg);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-top: 20px;
+    border: 2px solid rgba(255,107,53,0.12);
+  }
+
+  .bill-preview-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-soft);
+    margin-bottom: 12px;
+  }
+
+  .bill-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    padding: 6px 0;
+  }
+
+  .bill-divider {
+    height: 1.5px;
+    background: repeating-linear-gradient(90deg, rgba(255,107,53,0.3) 0, rgba(255,107,53,0.3) 6px, transparent 6px, transparent 12px);
+    margin: 10px 0;
+  }
+
+  .bill-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bill-total-label {
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .bill-total-amount {
+    font-family: 'Baloo 2', cursive;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--orange);
+  }
+
+  /* ── ORDER BUTTON ── */
+  .order-btn {
+    width: 100%;
+    margin-top: 24px;
+    padding: 18px;
+    background: linear-gradient(135deg, #25D366, #128C7E);
+    color: white;
+    border: none;
+    border-radius: 18px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.2s;
+    box-shadow: 0 8px 28px rgba(37,211,102,0.35);
+    letter-spacing: 0.5px;
+  }
+
+  .order-btn:hover { transform: translateY(-3px); box-shadow: 0 14px 36px rgba(37,211,102,0.45); }
+  .order-btn:active { transform: translateY(0); }
+  .order-btn:disabled { background: #C8C8C8; box-shadow: none; cursor: not-allowed; transform: none; }
+
+  .order-btn svg { width: 22px; height: 22px; fill: white; flex-shrink: 0; }
+
+  /* ── FLOATING CART ── */
+  .floating-total {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--text);
+    color: white;
+    border-radius: 50px;
+    padding: 14px 28px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 8px 32px rgba(45,27,14,0.3);
+    z-index: 100;
+    white-space: nowrap;
+    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .floating-total.visible { opacity: 1; pointer-events: all; }
+
+  .floating-total .badge {
+    background: var(--orange);
+    border-radius: 50px;
+    padding: 4px 14px;
+    font-size: 15px;
+  }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(45,27,14,0.65);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.active { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: white;
+    border-radius: 28px;
+    padding: 44px 36px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    transform: scale(0.85);
+    transition: transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  }
+
+  .modal-overlay.active .modal { transform: scale(1); }
+
+  .modal-icon { font-size: 64px; margin-bottom: 16px; display: block; animation: wiggle 0.6s 0.3s ease both; }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+  }
+
+  .modal h2 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+
+  .modal p {
+    font-size: 15px;
+    color: var(--text-soft);
+    line-height: 1.6;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .modal-close {
+    background: var(--orange);
+    color: white;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 32px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(255,107,53,0.4);
+    transition: transform 0.2s;
+  }
+
+  .modal-close:hover { transform: scale(1.04); }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 24px;
+    font-size: 13px;
+    color: var(--text-soft);
+    font-weight: 600;
+    opacity: 0.7;
+  }
+
+  .logo-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+    animation: bounceIn 0.6s ease both;
+  }
+
+  .logo-img {
+    width: 200px;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 16px rgba(255,107,53,0.2));
+  }
+
+  .add-anak-btn {
+    width: 100%;
+    padding: 13px;
+    background: white;
+    border: 2px dashed var(--orange);
+    border-radius: 14px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--orange);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .add-anak-btn:hover {
+    background: rgba(255,107,53,0.06);
+    transform: translateY(-1px);
+  }
+
+  .anak-card {
+    background: var(--bg);
+    border: 2px solid rgba(255,107,53,0.15);
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .anak-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+  }
+
+  .anak-card-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 0.5px;
+  }
+
+  .hapus-anak-btn {
+    background: #fff0f0;
+    border: 1.5px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #e53935;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-family: 'Quicksand', sans-serif;
+  }
+  .hapus-anak-btn:hover { background: #ffcdd2; }
+
+  .wilayah-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--orange), var(--orange-light));
+    color: white;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 8px 20px;
+    border-radius: 50px;
+    margin: 10px auto 18px;
+    box-shadow: 0 4px 14px rgba(255,107,53,0.35);
+    animation: slideDown 0.7s 0.25s ease both;
+  }
+
+  .hari-control {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: var(--bg);
+    border: 2px solid rgba(255,107,53,0.15);
+    border-radius: 14px;
+    padding: 10px 18px;
+  }
+
+  .hari-display {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .hari-display span:first-child {
+    font-family: 'Baloo 2', cursive;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--orange);
+  }
+
+  .hari-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-soft);
+  }
+
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--bg);
+    border: 2px solid rgba(255,107,53,0.15);
+    border-radius: 14px;
+    padding: 14px 18px;
+    cursor: pointer;
+    user-select: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .toggle-row:hover { border-color: var(--orange); background: rgba(255,107,53,0.04); }
+  .toggle-row.active { border-color: var(--green); background: rgba(6,214,160,0.06); }
+
+  .toggle-info { display: flex; flex-direction: column; gap: 3px; }
+  .toggle-title { font-size: 14px; font-weight: 700; color: var(--text); }
+  .toggle-desc { font-size: 12px; color: var(--text-soft); font-weight: 500; }
+
+  .toggle-switch {
+    width: 48px;
+    height: 26px;
+    background: #ddd;
+    border-radius: 50px;
+    position: relative;
+    transition: background 0.3s;
+    flex-shrink: 0;
+  }
+  .toggle-switch.on { background: var(--green); }
+
+  .toggle-knob {
+    width: 20px;
+    height: 20px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    transition: left 0.3s cubic-bezier(0.34,1.56,0.64,1);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .toggle-switch.on .toggle-knob { left: 25px; }
+
+  .tanggal-info {
+    background: #E8F5E9;
+    border: 2px solid #A5D6A7;
+    border-radius: 14px;
+    padding: 12px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2E7D32;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .created-by {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--orange);
+    letter-spacing: 1px;
+    margin-top: 6px;
+    display: inline-block;
+  }
+
+  @media (max-width: 480px) {
+    .logo-img { width: 160px; }
+    .product-name { font-size: 24px; }
+    .product-banner { padding: 28px 20px; }
+    .product-body { padding: 20px 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background blobs -->
+<div class="blob-bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+
+<!-- Header -->
+<header>
+  <div class="logo-wrap">
+    <img src="https://images2.imgbox.com/1c/63/LldD8cvS_o.png" alt="De Karnis Logo" class="logo-img" />
+  </div>
+  <h1 class="hero-title">De <span class="accent">Karnis</span></h1>
+  <p class="hero-sub">Bekal Sehat & Lezat untuk Si Kecil 🌟</p>
+  <div class="wilayah-badge">📍 HANYA MELAYANI WILAYAH BONTANG</div>
+  <div class="hero-tags">
+    <div class="tag">✅ Bergizi</div>
+    <div class="tag">🏠 Homemade</div>
+    <div class="tag">🚚 Diantar</div>
+    <div class="tag">💛 Halal</div>
+  </div>
+</header>
+
+
+<!-- Main -->
+<main>
+
+  <!-- Product Card -->
+  <div class="product-card">
+
+    <!-- Banner -->
+    <div class="product-banner">
+      <div class="product-info">
+        <p class="product-label">Menu Andalan</p>
+        <p class="product-name">Bekal<br>Si Kecil 🍱</p>
+      </div>
+      <div class="product-price-badge">
+        <p class="price-label">Harga</p>
+        <p class="price-amount">Rp 27.000</p>
+      </div>
+    </div>
+
+    <!-- Body -->
+    <div class="product-body">
+
+      <!-- Quantity -->
+      <div class="qty-section">
+        <div class="qty-label">
+          Jumlah Porsi
+          <span>Berapa anak yang dipesan?</span>
+        </div>
+        <div class="qty-control">
+          <button class="qty-btn minus" onclick="changeQty(-1)">−</button>
+          <span class="qty-num" id="qtyNum">1</span>
+          <button class="qty-btn plus" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="form-section">
+
+        <div class="form-group">
+          <label>👤 Nama Pemesan</label>
+          <input type="text" id="custName" placeholder="Nama lengkap Anda" />
+        </div>
+
+        <div class="form-group">
+          <label>📞 Nomor WhatsApp</label>
+          <input type="tel" id="custPhone" placeholder="08xxxxxxxxxx" />
+        </div>
+
+        <div class="form-group">
+          <label>📍 Jenis Pengiriman</label>
+          <select id="deliveryType" onchange="toggleAddress()">
+            <option value="">— Pilih tujuan pengiriman —</option>
+            <option value="sekolah">🏫 Ke Sekolah</option>
+            <option value="rumah">🏠 Ke Rumah / Alamat Lain</option>
+          </select>
+        </div>
+
+        <!-- Sekolah fields (muncul jika pilih sekolah) -->
+        <div id="sekolahGroup" style="display:none; flex-direction:column; gap:16px;">
+          <div class="form-group">
+            <label>🏫 Nama Sekolah</label>
+            <input type="text" id="namaSekolah" placeholder="Contoh: SD 1 YPK" />
+          </div>
+
+          <!-- Daftar anak dinamis -->
+          <div id="anakList"></div>
+
+          <!-- Tombol tambah anak -->
+          <button type="button" class="add-anak-btn" onclick="tambahAnak()">
+            ＋ Tambah Anak
+          </button>
+        </div>
+
+        <!-- Alamat (muncul jika pilih rumah) -->
+        <div class="form-group" id="alamatGroup" style="display:none;">
+          <label>🏠 Alamat Lengkap</label>
+          <textarea id="custAddress" rows="3" placeholder="Tulis alamat lengkap termasuk RT/RW, Kelurahan, Kecamatan…"></textarea>
+        </div>
+
+        <!-- Tanggal & Durasi -->
+        <div class="form-group">
+          <label>📅 Tanggal Mulai Diantar</label>
+          <input type="date" id="tanggalMulai" />
+        </div>
+
+        <div class="form-group">
+          <label>🗓️ Berapa Hari Pemesanan?</label>
+          <div class="hari-control">
+            <button type="button" class="qty-btn minus" onclick="changeHari(-1)">−</button>
+            <div class="hari-display">
+              <span id="hariNum">1</span>
+              <span class="hari-label">hari</span>
+            </div>
+            <button type="button" class="qty-btn plus" onclick="changeHari(1)">+</button>
+          </div>
+        </div>
+
+        <!-- Toggle hari sekolah -->
+        <div class="toggle-row" onclick="toggleHariSekolah()">
+          <div class="toggle-info">
+            <span class="toggle-title">🏫 Khusus Hari Sekolah</span>
+            <span class="toggle-desc">Hanya Senin–Jumat, skip Sabtu & Minggu</span>
+          </div>
+          <div class="toggle-switch" id="toggleSwitch">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+
+        <div class="tanggal-info" id="tanggalInfo" style="display:none;">
+          <span>📆</span>
+          <span id="tanggalInfoText"></span>
+        </div>
+
+        <!-- Catatan -->
+        <div class="form-group">
+          <label>📝 Catatan Tambahan (opsional)</label>
+          <textarea id="custNote" rows="2" placeholder="Contoh: alergi tertentu, permintaan khusus…"></textarea>
+        </div>
+
+        <div class="note-box">
+          <span class="icon">💡</span>
+          <span>Pesanan diterima minimal <strong>1 hari sebelumnya</strong>. Pembayaran hanya melalui <strong>transfer</strong>.</span>
+        </div>
+
+      </div>
+
+      <!-- Bill Preview -->
+      <div class="bill-preview">
+        <p class="bill-preview-title">🧾 Ringkasan Pesanan</p>
+        <div class="bill-row">
+          <span>Bekal Si Kecil × <span id="previewQty">1</span> porsi</span>
+          <span id="previewSub">Rp 27.000</span>
+        </div>
+        <div class="bill-row">
+          <span>Durasi: <span id="previewHari">1</span> hari</span>
+          <span id="previewTotalHari">Rp 27.000</span>
+        </div>
+        <div class="bill-divider"></div>
+        <div class="bill-total">
+          <span class="bill-total-label">Total</span>
+          <span class="bill-total-amount" id="previewTotal">Rp 27.000</span>
+        </div>
+      </div>
+
+      <!-- Order Button -->
+      <button class="order-btn" id="orderBtn" onclick="sendToWhatsApp()">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+        Pesan via WhatsApp
+      </button>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- Floating total -->
+<div class="floating-total" id="floatingTotal">
+  🍱 <span id="floatQty">1</span> porsi
+  <span class="badge" id="floatTotal">Rp 27.000</span>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <span class="modal-icon">🎉</span>
+    <h2>Pesanan Terkirim!</h2>
+    <p>Terima kasih! Pesanan Anda telah diteruskan ke WhatsApp De Karnis. Kami akan segera memproses pesanan Anda.</p>
+    <button class="modal-close" onclick="closeModal()">Sip, Terima Kasih!</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 De Karnis — Bekal Sehat untuk Generasi Penerus 🌟
+  <br>
+  <span class="created-by">Created by Rayhan</span>
+</footer>
+
+<script>
+  const PRICE = 27000;
+  let qty = 1;
+  let anakCount = 0;
+  let jumlahHari = 1;
+  let hariSekolah = false;
+
+  // Set tanggal hari ini sebagai default
+  window.addEventListener('DOMContentLoaded', () => {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    document.getElementById('tanggalMulai').value = `${yyyy}-${mm}-${dd}`;
+    document.getElementById('tanggalMulai').min = `${yyyy}-${mm}-${dd}`;
+    document.getElementById('tanggalMulai').addEventListener('change', updateTanggalInfo);
+    updateTanggalInfo();
+  });
+
+  function formatRp(n) {
+    return 'Rp ' + n.toLocaleString('id-ID');
+  }
+
+  function formatTanggal(dateStr) {
+    const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    const months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+    const d = new Date(dateStr + 'T00:00:00');
+    return `${days[d.getDay()]}, ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+  }
+
+  // Hitung tanggal akhir dengan skip Sabtu & Minggu
+  function hitungTanggalAkhir(startStr, jumlah) {
+    let count = 0;
+    let d = new Date(startStr + 'T00:00:00');
+    let last = new Date(d);
+    while (count < jumlah) {
+      const day = d.getDay();
+      if (day !== 0 && day !== 6) { count++; last = new Date(d); }
+      if (count < jumlah) d.setDate(d.getDate() + 1);
+    }
+    const yyyy = last.getFullYear();
+    const mm = String(last.getMonth() + 1).padStart(2, '0');
+    const dd = String(last.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  // Hitung tanggal akhir normal (semua hari)
+  function hitungTanggalAkhirNormal(startStr, jumlah) {
+    const d = new Date(startStr + 'T00:00:00');
+    d.setDate(d.getDate() + jumlah - 1);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function toggleHariSekolah() {
+    hariSekolah = !hariSekolah;
+    const sw = document.getElementById('toggleSwitch');
+    const row = sw.closest('.toggle-row');
+    if (hariSekolah) { sw.classList.add('on'); row.classList.add('active'); }
+    else { sw.classList.remove('on'); row.classList.remove('active'); }
+    updateTanggalInfo();
+    updateBillPreview();
+  }
+
+  function updateTanggalInfo() {
+    const tgl = document.getElementById('tanggalMulai').value;
+    const info = document.getElementById('tanggalInfo');
+    const infoText = document.getElementById('tanggalInfoText');
+    if (!tgl) { info.style.display = 'none'; return; }
+    info.style.display = 'flex';
+    if (jumlahHari === 1) {
+      infoText.textContent = `Diantar: ${formatTanggal(tgl)}`;
+    } else {
+      const endStr = hariSekolah
+        ? hitungTanggalAkhir(tgl, jumlahHari)
+        : hitungTanggalAkhirNormal(tgl, jumlahHari);
+      const label = hariSekolah ? ' (hari sekolah)' : '';
+      infoText.textContent = `Diantar: ${formatTanggal(tgl)} s/d ${formatTanggal(endStr)} — ${jumlahHari} hari${label}`;
+    }
+  }
+
+  function changeHari(delta) {
+    jumlahHari = Math.max(1, jumlahHari + delta);
+    document.getElementById('hariNum').textContent = jumlahHari;
+    updateTanggalInfo();
+    updateBillPreview();
+  }
+
+  function changeQty(delta) {
+    qty = Math.max(1, qty + delta);
+    document.getElementById('qtyNum').textContent = qty;
+    document.getElementById('previewQty').textContent = qty;
+    updateBillPreview();
+  }
+
+  function updateBillPreview() {
+    const sub = qty * PRICE;
+    const total = sub * jumlahHari;
+    document.getElementById('previewSub').textContent = formatRp(sub);
+    document.getElementById('previewHari').textContent = jumlahHari;
+    document.getElementById('previewTotalHari').textContent = formatRp(total);
+    document.getElementById('previewTotal').textContent = formatRp(total);
+    document.getElementById('floatQty').textContent = qty;
+    document.getElementById('floatTotal').textContent = formatRp(total);
+    document.getElementById('floatingTotal').classList.add('visible');
+  }
+
+  function toggleAddress() {
+    const type = document.getElementById('deliveryType').value;
+    const sekolahGroup = document.getElementById('sekolahGroup');
+    const alamatGroup = document.getElementById('alamatGroup');
+    if (type === 'sekolah') {
+      sekolahGroup.style.display = 'flex';
+      alamatGroup.style.display = 'none';
+      // Auto-tambah 1 anak jika belum ada
+      if (anakCount === 0) tambahAnak();
+    } else if (type === 'rumah') {
+      sekolahGroup.style.display = 'none';
+      alamatGroup.style.display = 'flex';
+    } else {
+      sekolahGroup.style.display = 'none';
+      alamatGroup.style.display = 'none';
+    }
+  }
+
+  function tambahAnak() {
+    anakCount++;
+    const list = document.getElementById('anakList');
+    const card = document.createElement('div');
+    card.className = 'anak-card';
+    card.id = 'anak-' + anakCount;
+    card.innerHTML = `
+      <div class="anak-card-header">
+        <span class="anak-card-title">👦 Anak ke-${anakCount}</span>
+        ${anakCount > 1 ? `<button class="hapus-anak-btn" onclick="hapusAnak(${anakCount})">✕ Hapus</button>` : ''}
+      </div>
+      <div class="form-group">
+        <label>Nama Anak</label>
+        <input type="text" id="namaAnak-${anakCount}" placeholder="Nama lengkap anak" />
+      </div>
+      <div class="form-group">
+        <label>🎒 Kelas</label>
+        <input type="text" id="kelasAnak-${anakCount}" placeholder="Contoh: 3A" />
+      </div>
+    `;
+    list.appendChild(card);
+  }
+
+  function hapusAnak(id) {
+    const card = document.getElementById('anak-' + id);
+    if (card) card.remove();
+  }
+
+  function sendToWhatsApp() {
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const deliveryType = document.getElementById('deliveryType').value;
+    const alamat = document.getElementById('custAddress').value.trim();
+    const catatan = document.getElementById('custNote').value.trim();
+
+    if (!name) { alert('Mohon isi nama pemesan.'); return; }
+    if (!phone) { alert('Mohon isi nomor WhatsApp.'); return; }
+    if (!deliveryType) { alert('Mohon pilih jenis pengiriman.'); return; }
+    if (deliveryType === 'rumah' && !alamat) { alert('Mohon isi alamat pengiriman.'); return; }
+
+    let anakData = [];
+    if (deliveryType === 'sekolah') {
+      const namaSekolah = document.getElementById('namaSekolah').value.trim();
+      if (!namaSekolah) { alert('Mohon isi nama sekolah.'); return; }
+
+      const allCards = document.getElementById('anakList').querySelectorAll('.anak-card');
+      for (const card of allCards) {
+        const id = card.id.replace('anak-', '');
+        const nm = document.getElementById('namaAnak-' + id)?.value.trim();
+        const kl = document.getElementById('kelasAnak-' + id)?.value.trim();
+        if (!nm) { alert('Mohon isi nama anak di semua baris.'); return; }
+        if (!kl) { alert('Mohon isi kelas anak di semua baris.'); return; }
+        anakData.push({ nama: nm, kelas: kl });
+      }
+      if (anakData.length === 0) { alert('Tambahkan minimal 1 anak.'); return; }
+    }
+
+    const tanggal = document.getElementById('tanggalMulai').value;
+    if (!tanggal) { alert('Mohon pilih tanggal mulai pengiriman.'); return; }
+
+    const total = qty * PRICE * jumlahHari;
+    let tanggalText = formatTanggal(tanggal);
+    if (jumlahHari > 1) {
+      const endStr = hariSekolah
+        ? hitungTanggalAkhir(tanggal, jumlahHari)
+        : hitungTanggalAkhirNormal(tanggal, jumlahHari);
+      tanggalText += ` s/d ${formatTanggal(endStr)}`;
+    }
+    const jenisPemesanan = hariSekolah ? `${jumlahHari} hari (Khusus Hari Sekolah, Senin–Jumat)` : `${jumlahHari} hari`;
+    let lines = [];
+    lines.push('🍱 *PESANAN BARU — De Karnis*');
+    lines.push('');
+    lines.push(`👤 *Nama Pemesan:* ${name}`);
+    lines.push(`📞 *No. WhatsApp:* ${phone}`);
+    lines.push('');
+    lines.push('*🛒 Detail Pesanan:*');
+    lines.push(`• Bekal Si Kecil × ${qty} porsi`);
+    lines.push(`• Harga satuan: ${formatRp(PRICE)}`);
+    lines.push(`• Jumlah hari: ${jenisPemesanan}`);
+    lines.push(`• Tanggal: ${tanggalText}`);
+    lines.push('');
+
+    if (deliveryType === 'sekolah') {
+      const namaSekolah = document.getElementById('namaSekolah').value.trim();
+      lines.push(`🏫 *Sekolah:* ${namaSekolah}`);
+      lines.push('');
+      lines.push('*👦 Daftar Anak:*');
+      anakData.forEach((a, i) => {
+        lines.push(`${i + 1}. ${a.nama} — Kelas ${a.kelas}`);
+      });
+    } else {
+      lines.push(`🏠 *Pengiriman ke Alamat:* ${alamat}`);
+    }
+
+    if (catatan) {
+      lines.push('');
+      lines.push(`📝 *Catatan:* ${catatan}`);
+    }
+
+    lines.push('');
+    lines.push(`💰 *Total: ${formatRp(total)}*`);
+    lines.push(`💳 *Pembayaran:* Transfer`);
+    lines.push('');
+    lines.push('Terima kasih sudah memesan di De Karnis! 🌟');
+
+    const message = encodeURIComponent(lines.join('\n'));
+    window.open(`https://wa.me/628115811544?text=${message}`, '_blank');
+    document.getElementById('modalOverlay').classList.add('active');
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('active');
+  }
+
+  document.getElementById('modalOverlay').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 200) document.getElementById('floatingTotal').classList.add('visible');
+  });
+</script>
+</body>
+</html>
